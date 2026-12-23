@@ -1,0 +1,26 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เปิดรับแจ้งเตือน BKF</title><link rel="manifest" href="manifest.json">
+<style>body{font:18px sans-serif;max-width:420px;margin:auto;padding:24px}input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:8px 0}input[type=checkbox]{width:auto}</style>
+<h2>🔔 เปิดรับแจ้งเตือน</h2>
+<label>ชื่อ (ให้ตรงกับในแอป)<input id="name" value="คุณ"></label>
+<label><input type="checkbox" id="tech"> ฉันเป็นช่าง</label>
+<button id="go" disabled>กำลังโหลด...</button><p id="msg"></p>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+const APP_ID = 'ใส่ APP ID';
+const base = location.pathname.replace(/[^/]*$/, '');
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async OneSignal => {
+  await OneSignal.init({appId: APP_ID, serviceWorkerPath: base.slice(1) + 'OneSignalSDKWorker.js', serviceWorkerParam: {scope: base}});
+  go.disabled = false; go.textContent = 'เปิดแจ้งเตือน';
+  go.onclick = async () => {
+    const n = document.getElementById('name').value.trim();
+    if (!n || n === 'คุณ') return msg.textContent = 'กรุณาใส่ชื่อ';
+    await OneSignal.Notifications.requestPermission();
+    if (!OneSignal.Notifications.permission) return msg.textContent = 'ยังไม่ได้อนุญาตแจ้งเตือน';
+    await OneSignal.User.PushSubscription.optIn();
+    OneSignal.User.addTags({reporter: n, role: tech.checked ? 'tech' : 'user'});
+    msg.textContent = 'เรียบร้อยแล้ว ✅';
+  };
+});
+</script></html>
