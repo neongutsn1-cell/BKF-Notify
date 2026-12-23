@@ -5,6 +5,18 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}
-body{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);height:auto;display:flex;flex-direction:column}
-iframe{flex:1;min-height:0;border:0;width:100%}</style></head>
-<body><iframe src="https://script.google.com/macros/s/AKfycbwcI23lAPGgw6z7p87-p1d3_4tTHMTM0lAh4dOVgLaYGMXEYwpmq2ROs3cs_CZXZOH-/exec" title="ระบบแจ้งซ่อม" allow="camera;microphone"></iframe></body></html>
+body{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);height:auto;display:flex;flex-direction:column;font:16px sans-serif}
+iframe{flex:1;min-height:0;border:0;width:100%}
+#load{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#0b4db8}
+#load img{width:60%;max-width:280px}
+#load i{width:40px;height:40px;border-radius:50%;border:5px solid #0b4db833;border-top-color:#0b4db8;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}</style></head>
+<body>
+<iframe src="https://script.google.com/macros/s/AKfycbwcI23lAPGgw6z7p87-p1d3_4tTHMTM0lAh4dOVgLaYGMXEYwpmq2ROs3cs_CZXZOH-/exec" title="ระบบแจ้งซ่อม" allow="camera; microphone"></iframe>
+<div id="load"><img src="icon-512.png" alt="BKF"><i></i><div>กำลังเปิดระบบ...</div></div>
+<script>
+const done = () => document.getElementById('load')?.remove();
+addEventListener('message', e => { if (e.data === 'bkf-ready') done(); });
+setTimeout(done, 8000);
+</script>
+</body></html>
