@@ -1,7 +1,7 @@
 {
-  "name": "BKF แจ้งเตือน",
+  "name": "BKF Maintenance",
   "display": "standalone",
-  "start_url": "./",
+  "start_url": "./app.html",
   "icons": [
     {
       "src": "icon-192.png",
@@ -13,5 +13,9 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "short_name": "BKF แจ้งซ่อม",
+  "scope": "./",
+  "background_color": "#ffffff",
+  "theme_color": "#0b4db8"
 }
