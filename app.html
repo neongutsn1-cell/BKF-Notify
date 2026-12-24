@@ -17,6 +17,7 @@ iframe{flex:1;min-height:0;border:0;width:100%}
 <script>
 const done = () => document.getElementById('load')?.remove();
 addEventListener('message', e => { if (e.data === 'bkf-ready') done(); });
+addEventListener('message', e => { if (typeof e.data?.badge === 'number') navigator.setAppBadge?.(e.data.badge).catch(() => {}); });
 setTimeout(done, 8000);
 </script>
 </body></html>
