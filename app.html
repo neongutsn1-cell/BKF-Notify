@@ -19,5 +19,11 @@ const done = () => document.getElementById('load')?.remove();
 addEventListener('message', e => { if (e.data === 'bkf-ready') done(); });
 addEventListener('message', e => { if (typeof e.data?.badge === 'number') navigator.setAppBadge?.(e.data.badge).catch(() => {}); });
 setTimeout(done, 8000);
+  addEventListener('message', e => {
+  if (!e.origin.endsWith('.googleusercontent.com')) return;
+  const d = e.data, keys = ['bkf-token', 'bkf-me'];
+  if (d === 'bkf-load') e.source.postMessage({ saved: Object.fromEntries(keys.map(k => [k, localStorage.getItem(k)])) }, e.origin);
+  else if (keys.includes(d?.save)) localStorage.setItem(d.save, d.value || '');
+});
 </script>
 </body></html>
